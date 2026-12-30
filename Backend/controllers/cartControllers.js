@@ -7,8 +7,9 @@ const addCart = async (req, res) => {
 
     try {
         let cart = await Cart.findOne();
-        
-
+        if (!cart){
+           cart = new Cart({ items: [] });
+        }
         const existingProduct = cart.items.find(
             (item) => item.product.toString() === productId
         );

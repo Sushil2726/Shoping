@@ -7,7 +7,7 @@ import Cart from "./Cart";
 
 export default function Product() {
   const [products, setProducts] = useState([]);
-  const [refreshCart, setRefreshCart] = useState(0);
+  const [refresh, setRefresh] = useState(0);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -39,7 +39,7 @@ export default function Product() {
 
       alert("Product added to cart");
 
-      setRefreshCart((prev) => prev + 1);
+      setRefresh((prev) => prev + 1);
 
     } catch (error) {
       setError("Failed to add product to cart. Please try again.");
@@ -76,7 +76,13 @@ export default function Product() {
                       <h5 className="card-title">{product.name}</h5>
 
                       <p className="card-text">{product.description}</p>
+<h5>₹{product.price}</h5>
 
+<p className="text-success">
+  {
+     `${product.discount}% off on cart above ₹5000`
+     }
+</p>
                       <h5>₹{product.price}</h5>
 
                       <button
@@ -94,8 +100,8 @@ export default function Product() {
 
           <div className="col-md-4">
             <Cart
-              refreshCart={refreshCart}
-              setRefreshCart={setRefreshCart}
+              refresh={refresh}
+              setRefresh={setRefresh}
             />
           </div>
         </div>
